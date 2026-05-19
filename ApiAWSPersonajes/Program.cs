@@ -5,6 +5,11 @@ using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddCors(p => p.AddPolicy("corsenabled", options =>
+{
+    options.WithOrigins("*").AllowAnyMethod().AllowAnyHeader();
+}));
+
 // Add services to the container.
 
 string connectionString = builder.Configuration.GetConnectionString("AwsMysql");
@@ -29,6 +34,7 @@ app.MapGet("/", context =>
     return Task.CompletedTask;
 });
 
+app.UseCors("corsenabled");
 app.UseHttpsRedirection();
 
 app.MapControllers();
